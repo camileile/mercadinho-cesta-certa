@@ -21,6 +21,14 @@ if not exist "%MYSQLD%" (
   exit /b 1
 )
 
+netstat -ano | findstr /R /C:":3307 .*LISTENING" >nul
+if not errorlevel 1 (
+  echo O MySQL do projeto ja esta rodando na porta 3307. Nada a fazer.
+  echo Se quiser reinicia-lo, feche a outra janela do MySQL primeiro.
+  pause
+  exit /b 0
+)
+
 if not exist "%DATA%\mysql" (
   echo Primeira execucao: criando a pasta de dados do MySQL...
   if not exist "%BASE%" mkdir "%BASE%"
