@@ -3,13 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "API REST do sistema de controle de estoque Mercadinho Cesta Certa",
-  "main": "dist/server.js",
+  "main": "dist/src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "db:setup": "tsx scripts/db-setup.ts",
+    "db:setup:nuvem": "tsx scripts/db-setup.ts --env=.env.nuvem",
     "test:smoke": "tsx scripts/smoke-test.ts"
   },
   "dependencies": {

@@ -1,18 +1,24 @@
 import mysql, { type PoolConnection, type ResultSetHeader, type RowDataPacket } from 'mysql2/promise';
 import { env } from './env';
+import { dbConnectionOptions, dbTimezone } from './dbOptions';
 
+/**
+ * Pool de conexões. Em ambiente serverless (Vercel) cada instância da função mantém o seu
+ * próprio pool, por isso o limite é configurável (DB_POOL_LIMIT) e as conexões ociosas expiram.
+ */
 export const pool = mysql.createPool({
-  host: env.DB_HOST,
-  port: env.DB_PORT,
-  user: env.DB_USER,
-  password: env.DB_PASSWORD,
+  ...dbConnectionOptions(),
   database: env.DB_NAME,
   waitForConnections: true,
-  connectionLimit: 10,
-  decimalNumbers: true, // DECIMAL -> number
-  dateStrings: false,
-  timezone: 'local',
-  charset: 'utf8mb4',
+  connectionLimit: env.DB_POOL_LIMIT,
+  maxIdle: env.DB_POOL_LIMIT,
+  idleTimeout: 60_000,
+  enableKeepAlive: true,
+});
+
+// Garante que NOW()/CURDATE() usem o horário de Brasília mesmo com o servidor em UTC.
+pool.pool.on('connection', (conn) => {
+  conn.query(`SET time_zone = ${mysql.escape(dbTimezone())}`);
 });
 
 /** Executor comum a pool e conexões transacionais. */
