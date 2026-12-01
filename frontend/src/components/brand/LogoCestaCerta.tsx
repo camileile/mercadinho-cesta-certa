@@ -51,7 +51,7 @@ export default function LogoCestaCerta({ withText = true, size = 40, inverted = 
       <LogoIcon size={size} inverted={inverted} />
       {withText && (
         <div className="leading-tight">
-          <div className={`font-display text-[15px] font-extrabold tracking-tight ${inverted ? 'text-white' : 'text-ink'}`}>
+          <div className={`font-display text-[14px] font-extrabold tracking-tight whitespace-nowrap ${inverted ? 'text-white' : 'text-ink'}`}>
             Mercadinho <span className="text-brand">Cesta</span> <span className="text-accent">Certa</span>
           </div>
           <div className={`text-[11px] font-medium tracking-wide uppercase ${inverted ? 'text-green-100' : 'text-ink-soft'}`}>

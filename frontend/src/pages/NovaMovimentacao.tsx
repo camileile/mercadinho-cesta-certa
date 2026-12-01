@@ -23,7 +23,10 @@ const MOTIVOS: { v: Motivo; l: string; d: string }[] = [
   { v: 'VENCIMENTO', l: 'Vencimento', d: 'Validade expirada — perda' },
 ];
 
+/** Aceita casas decimais na quantidade. */
 const fracionado = (p: Produto) => p.unidade_medida === 'KG' || p.unidade_medida === 'LT';
+/** Vendido a granel (pesado na balança): a quantidade é sempre digitada. */
+const granel = (p: Produto) => p.unidade_medida === 'KG';
 
 /**
  * RF13–RF20 — Registro de entradas e saídas.
@@ -54,11 +57,11 @@ export default function NovaMovimentacao({ tipo }: { tipo: Tipo }) {
     setLinhas((ls) => {
       const existente = ls.find((l) => l.produto.id_produto === p.id_produto);
       // Bipar o mesmo produto novamente soma +1 na linha existente (fluxo de leitor).
-      if (existente && !fracionado(p)) {
+      if (existente && !granel(p)) {
         return ls.map((l) => (l === existente ? { ...l, quantidade: String(Number(l.quantidade || 0) + 1) } : l));
       }
       if (existente) return ls;
-      return [...ls, { key: Date.now() + Math.random(), produto: p, quantidade: fracionado(p) ? '' : '1', valor_unitario: '' }];
+      return [...ls, { key: Date.now() + Math.random(), produto: p, quantidade: granel(p) ? '' : '1', valor_unitario: '' }];
     });
   };
 
