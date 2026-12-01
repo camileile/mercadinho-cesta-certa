@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { authRoutes, usuarioRoutes } from './auth.routes';
+import { categoriaRoutes, fornecedorRoutes, produtoRoutes } from './catalogo.routes';
 
 export const routes = Router();
 
@@ -9,3 +10,6 @@ routes.get('/health', (_req, res) => {
 
 routes.use('/auth', authRoutes);
 routes.use('/usuarios', usuarioRoutes);
+routes.use('/categorias', categoriaRoutes);
+routes.use('/fornecedores', fornecedorRoutes);
+routes.use('/produtos', produtoRoutes);

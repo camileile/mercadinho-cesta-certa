@@ -69,7 +69,15 @@ export function AtivoBadge({ ativo }: { ativo: number | boolean }) {
   return ativo ? <Badge tone="ok">Ativo</Badge> : <Badge tone="neutral">Inativo</Badge>;
 }
 
-export const motivoTone: Record<string, Tone> = { VENDA: 'sale', AVARIA: 'danger', VENCIMENTO: 'danger' };
+/** RF10 — status de estoque: âmbar quando estoque_atual <= estoque_minimo. */
+export function EstoqueBadge({ atual, minimo, ativo = 1 }: { atual: number; minimo: number; ativo?: number }) {
+  if (!ativo) return <Badge tone="neutral">Inativo</Badge>;
+  if (Number(atual) <= 0) return <Badge tone="danger">Sem estoque</Badge>;
+  if (Number(atual) <= Number(minimo)) return <Badge tone="warn">Estoque mínimo</Badge>;
+  return <Badge tone="ok">Normal</Badge>;
+}
+
+export const motivoTone:Record<string, Tone> = { VENDA: 'sale', AVARIA: 'danger', VENCIMENTO: 'danger' };
 export const motivoLabel: Record<string, string> = { VENDA: 'Venda', AVARIA: 'Avaria', VENCIMENTO: 'Vencimento' };
 
 export function MotivoBadge({ motivo }: { motivo: string }) {
