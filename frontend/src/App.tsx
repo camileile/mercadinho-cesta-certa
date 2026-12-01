@@ -1,26 +1,43 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ArrowDownToLine, ArrowUpFromLine, Package, Palette, Tags, Truck, Users } from 'lucide-react';
+import {
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  FileBarChart,
+  History,
+  LayoutDashboard,
+  Package,
+  Palette,
+  Tags,
+  Truck,
+  Users,
+} from 'lucide-react';
 import AppLayout, { type NavItem } from './components/layout/AppLayout';
 import RequireRole from './components/RequireRole';
 import { Spinner } from './components/ui';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ToastProvider } from './contexts/ToastContext';
 import Categorias from './pages/Categorias';
+import Dashboard from './pages/Dashboard';
 import DesignSystem from './pages/DesignSystem';
 import Fornecedores from './pages/Fornecedores';
+import Historico from './pages/Historico';
 import Login from './pages/Login';
 import NovaMovimentacao from './pages/NovaMovimentacao';
 import Produtos from './pages/Produtos';
+import Relatorios from './pages/Relatorios';
 import Usuarios from './pages/Usuarios';
 
 const navBase: (NavItem & { admin?: boolean })[] = [
+  { to: '/', label: 'Painel', icon: <LayoutDashboard />, section: 'Operação' },
   { to: '/entradas/nova', label: 'Nova Entrada', icon: <ArrowDownToLine />, section: 'Operação' },
   { to: '/saidas/nova', label: 'Nova Saída', icon: <ArrowUpFromLine />, section: 'Operação' },
+  { to: '/historico', label: 'Histórico', icon: <History />, section: 'Operação' },
   { to: '/produtos', label: 'Produtos & Estoque', icon: <Package />, section: 'Cadastros' },
   { to: '/categorias', label: 'Categorias', icon: <Tags />, section: 'Cadastros' },
   { to: '/fornecedores', label: 'Fornecedores', icon: <Truck />, section: 'Cadastros' },
-  { to: '/usuarios', label: 'Usuários', icon: <Users />, section: 'Administração', admin: true },
-  { to: '/design-system', label: 'Design System', icon: <Palette />, section: 'Administração', admin: true },
+  { to: '/relatorios', label: 'Relatórios', icon: <FileBarChart />, section: 'Gestão', admin: true },
+  { to: '/usuarios', label: 'Usuários', icon: <Users />, section: 'Gestão', admin: true },
+  { to: '/design-system', label: 'Design System', icon: <Palette />, section: 'Gestão', admin: true },
 ];
 
 function Shell() {
@@ -36,14 +53,17 @@ function Shell() {
   return (
     <AppLayout nav={nav} user={user} onLogout={logout}>
       <Routes>
+        <Route path="/" element={<Dashboard />} />
         <Route path="/entradas/nova" element={<NovaMovimentacao key="entrada" tipo="entrada" />} />
         <Route path="/saidas/nova" element={<NovaMovimentacao key="saida" tipo="saida" />} />
+        <Route path="/historico" element={<Historico />} />
         <Route path="/produtos" element={<Produtos />} />
         <Route path="/categorias" element={<Categorias />} />
         <Route path="/fornecedores" element={<Fornecedores />} />
+        <Route path="/relatorios" element={admin(<Relatorios />)} />
         <Route path="/usuarios" element={admin(<Usuarios />)} />
         <Route path="/design-system" element={admin(<DesignSystem />)} />
-        <Route path="*" element={<Navigate to="/produtos" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppLayout>
   );
