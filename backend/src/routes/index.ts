@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { authRoutes, usuarioRoutes } from './auth.routes';
 import { categoriaRoutes, fornecedorRoutes, produtoRoutes } from './catalogo.routes';
+import { entradaRoutes, saidaRoutes } from './movimentacao.routes';
 
 export const routes = Router();
 
@@ -13,3 +14,5 @@ routes.use('/usuarios', usuarioRoutes);
 routes.use('/categorias', categoriaRoutes);
 routes.use('/fornecedores', fornecedorRoutes);
 routes.use('/produtos', produtoRoutes);
+routes.use('/entradas', entradaRoutes);
+routes.use('/saidas', saidaRoutes);
