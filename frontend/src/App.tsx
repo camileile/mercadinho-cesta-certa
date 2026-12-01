@@ -1,15 +1,21 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { Palette, Users } from 'lucide-react';
+import { Package, Palette, Tags, Truck, Users } from 'lucide-react';
 import AppLayout, { type NavItem } from './components/layout/AppLayout';
 import RequireRole from './components/RequireRole';
 import { Spinner } from './components/ui';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ToastProvider } from './contexts/ToastContext';
+import Categorias from './pages/Categorias';
 import DesignSystem from './pages/DesignSystem';
+import Fornecedores from './pages/Fornecedores';
 import Login from './pages/Login';
+import Produtos from './pages/Produtos';
 import Usuarios from './pages/Usuarios';
 
 const navBase: (NavItem & { admin?: boolean })[] = [
+  { to: '/produtos', label: 'Produtos & Estoque', icon: <Package />, section: 'Cadastros' },
+  { to: '/categorias', label: 'Categorias', icon: <Tags />, section: 'Cadastros' },
+  { to: '/fornecedores', label: 'Fornecedores', icon: <Truck />, section: 'Cadastros' },
   { to: '/usuarios', label: 'Usuários', icon: <Users />, section: 'Administração', admin: true },
   { to: '/design-system', label: 'Design System', icon: <Palette />, section: 'Administração', admin: true },
 ];
@@ -27,9 +33,12 @@ function Shell() {
   return (
     <AppLayout nav={nav} user={user} onLogout={logout}>
       <Routes>
+        <Route path="/produtos" element={<Produtos />} />
+        <Route path="/categorias" element={<Categorias />} />
+        <Route path="/fornecedores" element={<Fornecedores />} />
         <Route path="/usuarios" element={admin(<Usuarios />)} />
         <Route path="/design-system" element={admin(<DesignSystem />)} />
-        <Route path="*" element={<Navigate to={isAdmin ? '/usuarios' : '/design-system'} replace />} />
+        <Route path="*" element={<Navigate to="/produtos" replace />} />
       </Routes>
     </AppLayout>
   );
