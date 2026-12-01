@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import {
   ArrowDownToLine,
@@ -16,16 +17,18 @@ import RequireRole from './components/RequireRole';
 import { Spinner } from './components/ui';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ToastProvider } from './contexts/ToastContext';
-import Categorias from './pages/Categorias';
 import Dashboard from './pages/Dashboard';
-import DesignSystem from './pages/DesignSystem';
-import Fornecedores from './pages/Fornecedores';
-import Historico from './pages/Historico';
 import Login from './pages/Login';
 import NovaMovimentacao from './pages/NovaMovimentacao';
-import Produtos from './pages/Produtos';
-import Relatorios from './pages/Relatorios';
-import Usuarios from './pages/Usuarios';
+
+// Telas menos usadas são carregadas sob demanda (bundle inicial menor).
+const Categorias = lazy(() => import('./pages/Categorias'));
+const DesignSystem = lazy(() => import('./pages/DesignSystem'));
+const Fornecedores = lazy(() => import('./pages/Fornecedores'));
+const Historico = lazy(() => import('./pages/Historico'));
+const Produtos = lazy(() => import('./pages/Produtos'));
+const Relatorios = lazy(() => import('./pages/Relatorios'));
+const Usuarios = lazy(() => import('./pages/Usuarios'));
 
 const navBase: (NavItem & { admin?: boolean })[] = [
   { to: '/', label: 'Painel', icon: <LayoutDashboard />, section: 'Operação' },
@@ -52,6 +55,7 @@ function Shell() {
 
   return (
     <AppLayout nav={nav} user={user} onLogout={logout}>
+      <Suspense fallback={<Spinner />}>
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/entradas/nova" element={<NovaMovimentacao key="entrada" tipo="entrada" />} />
@@ -65,6 +69,7 @@ function Shell() {
         <Route path="/design-system" element={admin(<DesignSystem />)} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </AppLayout>
   );
 }

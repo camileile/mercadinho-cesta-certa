@@ -2,10 +2,15 @@ node_modules/
 dist/
 build/
 .env
+.env.*
+!.env.example
+*.pem
 *.log
 .DS_Store
 coverage/
 .vscode/
 .idea/
+.vercel/
+.vite/
 *.tsbuildinfo
 mysql-local/
