@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authRoutes, usuarioRoutes } from './auth.routes';
 import { categoriaRoutes, fornecedorRoutes, produtoRoutes } from './catalogo.routes';
 import { entradaRoutes, saidaRoutes } from './movimentacao.routes';
+import { dashboardRoutes, historicoRoutes, relatorioRoutes } from './relatorio.routes';
 
 export const routes = Router();
 
@@ -16,3 +17,6 @@ routes.use('/fornecedores', fornecedorRoutes);
 routes.use('/produtos', produtoRoutes);
 routes.use('/entradas', entradaRoutes);
 routes.use('/saidas', saidaRoutes);
+routes.use('/dashboard', dashboardRoutes);
+routes.use('/historico', historicoRoutes);
+routes.use('/relatorios', relatorioRoutes);
