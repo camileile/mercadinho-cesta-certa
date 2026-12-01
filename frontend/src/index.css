@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Design System — "Frescor de Bairro & Agilidade Operacional"
+   Mercadinho Cesta Certa
+   ===================================================================== */
+@theme {
+  /* Tipografia */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Primária — Verde Folha / Frescor */
+  --color-brand: #15803d;
+  --color-brand-hover: #166534;
+  --color-brand-soft: #dcfce7;
+
+  /* Secundária — Laranja Cesta */
+  --color-accent: #ea580c;
+  --color-accent-hover: #c2410c;
+  --color-accent-soft: #ffedd5;
+
+  /* Superfícies e neutros */
+  --color-app: #f8fafc;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-ink-soft: #475569;
+
+  /* Semânticas de status */
+  --color-ok: #16a34a;
+  --color-ok-soft: #dcfce7;
+  --color-warn: #d97706;
+  --color-warn-soft: #fef3c7;
+  --color-warn-line: #f59e0b;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-danger-line: #ef4444;
+  --color-sale: #2563eb;
+  --color-sale-soft: #dbeafe;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-app font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-slate-400
+      focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold tracking-wide text-ink-soft uppercase;
+  }
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base thead th {
+    @apply border-b border-line bg-slate-50 px-4 py-3 text-xs font-semibold tracking-wide text-ink-soft uppercase;
+  }
+  .table-base tbody td {
+    @apply border-b border-line px-4 py-3 align-middle;
+  }
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .table-base tbody tr:hover {
+    @apply bg-slate-50/70;
+  }
+}
+
+/* Impressão de relatórios (RF22) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
