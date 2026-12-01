@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { Package, Palette, Tags, Truck, Users } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, Package, Palette, Tags, Truck, Users } from 'lucide-react';
 import AppLayout, { type NavItem } from './components/layout/AppLayout';
 import RequireRole from './components/RequireRole';
 import { Spinner } from './components/ui';
@@ -9,10 +9,13 @@ import Categorias from './pages/Categorias';
 import DesignSystem from './pages/DesignSystem';
 import Fornecedores from './pages/Fornecedores';
 import Login from './pages/Login';
+import NovaMovimentacao from './pages/NovaMovimentacao';
 import Produtos from './pages/Produtos';
 import Usuarios from './pages/Usuarios';
 
 const navBase: (NavItem & { admin?: boolean })[] = [
+  { to: '/entradas/nova', label: 'Nova Entrada', icon: <ArrowDownToLine />, section: 'Operação' },
+  { to: '/saidas/nova', label: 'Nova Saída', icon: <ArrowUpFromLine />, section: 'Operação' },
   { to: '/produtos', label: 'Produtos & Estoque', icon: <Package />, section: 'Cadastros' },
   { to: '/categorias', label: 'Categorias', icon: <Tags />, section: 'Cadastros' },
   { to: '/fornecedores', label: 'Fornecedores', icon: <Truck />, section: 'Cadastros' },
@@ -33,6 +36,8 @@ function Shell() {
   return (
     <AppLayout nav={nav} user={user} onLogout={logout}>
       <Routes>
+        <Route path="/entradas/nova" element={<NovaMovimentacao key="entrada" tipo="entrada" />} />
+        <Route path="/saidas/nova" element={<NovaMovimentacao key="saida" tipo="saida" />} />
         <Route path="/produtos" element={<Produtos />} />
         <Route path="/categorias" element={<Categorias />} />
         <Route path="/fornecedores" element={<Fornecedores />} />
