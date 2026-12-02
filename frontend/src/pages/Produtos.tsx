@@ -104,7 +104,7 @@ export default function Produtos() {
       <Card>
         <div className="flex flex-col gap-3 border-b border-line p-4 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <ScanBarcode className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <ScanBarcode className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-soft/50" />
             <input
               autoFocus
               className="input pl-9"
@@ -126,7 +126,7 @@ export default function Produtos() {
             type="button"
             onClick={() => setSoAlerta((v) => !v)}
             className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-semibold transition-colors ${
-              soAlerta ? 'border-warn-line bg-warn-soft text-warn' : 'border-line text-ink-soft hover:bg-slate-50'
+              soAlerta ? 'border-warn-line bg-warn-soft text-warn' : 'border-line text-ink-soft hover:bg-app'
             }`}
           >
             <AlertTriangle className="h-4 w-4" /> Só alertas
