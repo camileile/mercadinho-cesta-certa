@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run typecheck",
+  "buildCommand": "npm run typecheck && npm run db:init",
   "outputDirectory": "public",
   "functions": {
     "api/index.ts": { "maxDuration": 30 }
