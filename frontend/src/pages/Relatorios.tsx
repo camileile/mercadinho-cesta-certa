@@ -275,7 +275,7 @@ function RelCompras({ rows }: { rows: CompraRow[] }) {
                 <td className="text-right font-mono">{r.total_entradas}</td>
                 <td className="text-right font-mono">{r.total_itens}</td>
                 <td className="w-48">
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2 overflow-hidden rounded-full bg-ink/5">
                     <div className="h-full rounded-full bg-brand" style={{ width: `${(Number(r.custo_total) / max) * 100}%` }} />
                   </div>
                   <span className="text-[11px] text-ink-soft">{((Number(r.custo_total) / total) * 100).toFixed(1)}%</span>
@@ -343,7 +343,7 @@ function RelSaidas({ data }: { data: SaidasResp }) {
 
 function Resumo({ label, value, tone = '' }: { label: string; value: React.ReactNode; tone?: string }) {
   return (
-    <div className="rounded-xl border border-line bg-slate-50 p-4">
+    <div className="rounded-xl border border-line bg-app p-4">
       <p className="text-xs font-semibold tracking-wide text-ink-soft uppercase">{label}</p>
       <p className={`mt-1 font-display text-2xl font-extrabold ${tone}`}><Mono>{value}</Mono></p>
     </div>

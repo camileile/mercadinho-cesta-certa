@@ -58,7 +58,7 @@ mercadinho-cesta-certa/
         ├── hooks/          # useFetch, useDebounced
         ├── lib/            # api (fetch + JWT), format, csv, types
         └── pages/          # Dashboard, NovaMovimentacao, Historico, Produtos, Categorias,
-                            # Fornecedores, Usuarios, Relatorios, Login, DesignSystem
+                            # Fornecedores, Usuarios, Relatorios, Login
 ```
 
 **Fluxo de uma movimentação (RNF04):**
@@ -212,21 +212,23 @@ POST /api/saidas
 
 Erros seguem o formato `{ "message": "...", "details": ... }` (401 sessão, 403 perfil, 409 duplicidade, 422 regra de negócio).
 
-## Identidade visual
+## Identidade visual — “Feira Viva”
 
-Conceito **“Frescor de Bairro & Agilidade Operacional”** — tokens em [`frontend/src/index.css`](frontend/src/index.css) (`@theme` do Tailwind 4) e vitrine em **Gestão → Design System**.
+Inspirada na banca de feira de bairro: verde-floresta profundo, tomate maduro, mostarda e papel creme, com títulos em serifa editorial. Tokens em [`frontend/src/index.css`](frontend/src/index.css) (`@theme` do Tailwind 4).
 
 | Token | Cor | Uso |
 |---|---|---|
-| Verde Folha | `#15803D` / hover `#166534` / suave `#DCFCE7` | ações principais, marca |
-| Laranja Cesta | `#EA580C` / hover `#C2410C` / suave `#FFEDD5` | destaques, Nova Saída |
-| Neutros | `#F8FAFC` fundo · `#FFFFFF` cards · `#E2E8F0` bordas · `#0F172A`/`#475569` textos | superfícies |
-| Normal / Entrada | `#16A34A` + `#DCFCE7` | status |
-| Estoque mínimo | `#D97706` + `#FEF3C7` + borda `#F59E0B` | alerta RF10 |
-| Perdas / erro | `#DC2626` + `#FEE2E2` + borda `#EF4444` | AVARIA, VENCIMENTO, RF20 |
-| Venda | `#2563EB` + `#DBEAFE` | saída por VENDA |
+| Verde Feira (`brand`) | `#1E5B43` / hover `#164633` / suave `#E3EFE7` | ações principais |
+| Floresta (`forest`) | `#12352A` | barra lateral, cartaz do painel, login |
+| Tomate (`accent`) | `#E2553A` / hover `#C64128` / suave `#FDE7E1` | destaques, Nova Saída |
+| Mostarda (`mustard`) | `#F2B33D` / suave `#FDF1D6` | item ativo do menu, detalhes |
+| Neutros quentes | `#F7F3EC` fundo · `#FFFFFF` cards · `#E8E1D5` bordas · `#1C2A23`/`#5D6A63` textos | superfícies |
+| Normal / Entrada | `#2B8A57` + `#E1F3E8` | status |
+| Estoque mínimo | `#B87D0A` + `#FCF0D2` + borda `#E9B949` | alerta RF10 |
+| Perdas / erro | `#CF4430` + `#FBE4DE` + borda `#E97A66` | AVARIA, VENCIMENTO, RF20 |
+| Venda | `#2F6FD1` + `#E1EBFB` | saída por VENDA |
 
-Tipografia: **Plus Jakarta Sans** (títulos/KPIs), **Inter** (formulários/tabelas), **JetBrains Mono** (código de barras, CNPJ, nº documento, saldos). Logotipo vetorial em [`LogoCestaCerta.tsx`](frontend/src/components/brand/LogoCestaCerta.tsx) — cesta com check de precisão e folha — e [`favicon.svg`](frontend/public/favicon.svg).
+Tipografia: **Fraunces** (títulos e números de destaque), **Manrope** (interface, formulários e tabelas), **JetBrains Mono** (código de barras, CNPJ, nº documento, saldos). Símbolo vetorial em [`LogoCestaCerta.tsx`](frontend/src/components/brand/LogoCestaCerta.tsx) — cesta creme com o check de conferência carregando tomate, limão e broto — e [`favicon.svg`](frontend/public/favicon.svg).
 
 ## Testes
 

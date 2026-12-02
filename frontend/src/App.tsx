@@ -7,7 +7,6 @@ import {
   History,
   LayoutDashboard,
   Package,
-  Palette,
   Tags,
   Truck,
   Users,
@@ -23,7 +22,6 @@ import NovaMovimentacao from './pages/NovaMovimentacao';
 
 // Telas menos usadas são carregadas sob demanda (bundle inicial menor).
 const Categorias = lazy(() => import('./pages/Categorias'));
-const DesignSystem = lazy(() => import('./pages/DesignSystem'));
 const Fornecedores = lazy(() => import('./pages/Fornecedores'));
 const Historico = lazy(() => import('./pages/Historico'));
 const Produtos = lazy(() => import('./pages/Produtos'));
@@ -39,9 +37,7 @@ const navBase: (NavItem & { admin?: boolean })[] = [
   { to: '/categorias', label: 'Categorias', icon: <Tags />, section: 'Cadastros' },
   { to: '/fornecedores', label: 'Fornecedores', icon: <Truck />, section: 'Cadastros' },
   { to: '/relatorios', label: 'Relatórios', icon: <FileBarChart />, section: 'Gestão', admin: true },
-  { to: '/usuarios', label: 'Usuários', icon: <Users />, section: 'Gestão', admin: true },
-  { to: '/design-system', label: 'Design System', icon: <Palette />, section: 'Gestão', admin: true },
-];
+  { to: '/usuarios', label: 'Usuários', icon: <Users />, section: 'Gestão', admin: true },];
 
 function Shell() {
   const { user, loading, logout, isAdmin } = useAuth();
@@ -66,7 +62,6 @@ function Shell() {
         <Route path="/fornecedores" element={<Fornecedores />} />
         <Route path="/relatorios" element={admin(<Relatorios />)} />
         <Route path="/usuarios" element={admin(<Usuarios />)} />
-        <Route path="/design-system" element={admin(<DesignSystem />)} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>

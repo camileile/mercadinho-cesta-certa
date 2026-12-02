@@ -68,7 +68,7 @@ export default function Usuarios() {
       <Card>
         <div className="border-b border-line p-4">
           <div className="relative max-w-sm">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-soft/50" />
             <input className="input pl-9" placeholder="Buscar por nome ou e-mail…" value={busca} onChange={(e) => setBusca(e.target.value)} />
           </div>
         </div>

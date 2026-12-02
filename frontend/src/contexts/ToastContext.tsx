@@ -19,7 +19,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const style: Record<Kind, string> = {
-    ok: 'border-green-300 bg-white text-green-800',
+    ok: 'border-ok/30 bg-white text-[#1d5e3b]',
     error: 'border-danger-line bg-danger-soft text-red-800',
     warn: 'border-warn-line bg-warn-soft text-amber-900',
   };

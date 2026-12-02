@@ -7,7 +7,7 @@ export default function StatusFilter({ value, onChange }: { value: StatusValue; 
     { v: '', l: 'Todos' },
   ];
   return (
-    <div className="inline-flex rounded-lg border border-line bg-slate-50 p-0.5" role="group" aria-label="Filtrar por status">
+    <div className="inline-flex rounded-lg border border-line bg-app p-0.5" role="group" aria-label="Filtrar por status">
       {opts.map((o) => (
         <button
           key={o.v}
