@@ -239,6 +239,27 @@ npm run test:smoke   # 43 verificações: auth, RBAC, cadastros, transações, R
 
 Também: `npm run typecheck` (backend) e `npm run build` (frontend).
 
+## Deploy (Vercel + Aiven)
+
+**Produção:** https://mercadinho-cesta-certa.vercel.app · API: https://mercadinho-cesta-certa-api.vercel.app/api/health
+
+```
+Navegador ─► Vercel "mercadinho-cesta-certa" (frontend/, Vite estático)
+                 └─ /api/* (rewrite) ─► Vercel "mercadinho-cesta-certa-api" (backend/, Express serverless)
+                                             └─ TLS ─► Aiven for MySQL 8
+```
+
+| Projeto Vercel | Root Directory | Configuração |
+|---|---|---|
+| `mercadinho-cesta-certa` | `frontend` | [`frontend/vercel.json`](frontend/vercel.json): proxy `/api/*` → API e fallback SPA |
+| `mercadinho-cesta-certa-api` | `backend` | [`backend/vercel.json`](backend/vercel.json): função [`api/index.ts`](backend/api/index.ts); build roda `typecheck` + `db:init` |
+
+**Variáveis de ambiente da API no Vercel:** `NODE_ENV=production`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`*, `DB_NAME`, `DB_SSL=true`, `DB_SSL_CA` (conteúdo do `ca.pem` com `\n`), `DB_POOL_LIMIT=3`, `DB_TIMEZONE=-03:00`, `JWT_SECRET`*, `JWT_EXPIRES_IN`, `BCRYPT_ROUNDS`, `CORS_ORIGIN`. (*segredos)
+
+**Banco:** o build da API executa `npm run db:init`, que cria as tabelas e o seed **apenas se o banco estiver vazio** (nunca apaga dados). Para recriar do zero a partir de uma máquina com acesso à porta do Aiven: preencha `backend/.env.nuvem` (modelo: `.env.example`, com `DB_SSL=true` e `DB_SSL_CA_FILE=ca.pem`) e rode `npm run db:setup:nuvem`.
+
+> Redes que bloqueiam portas não padrão (ex.: laboratórios) impedem a conexão direta ao Aiven; o `db:init` no build contorna isso.
+
 ## Fluxo Git
 
 Commits no padrão *Conventional Commits*, uma branch por feature, integradas em `develop` e promovidas para `main`:
