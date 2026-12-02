@@ -1,43 +1,52 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   Design System — "Frescor de Bairro & Agilidade Operacional"
-   Mercadinho Cesta Certa
+   Identidade visual "Feira Viva" — Mercadinho Cesta Certa
+   Verde-floresta de feira, tomate maduro, mostarda e papel creme.
    ===================================================================== */
 @theme {
   /* Tipografia */
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Primária — Verde Folha / Frescor */
-  --color-brand: #15803d;
-  --color-brand-hover: #166534;
-  --color-brand-soft: #dcfce7;
+  /* Primária — Verde Feira */
+  --color-brand: #1e5b43;
+  --color-brand-hover: #164633;
+  --color-brand-soft: #e3efe7;
+  --color-forest: #12352a; /* sidebar / superfícies escuras */
+  --color-forest-2: #1a4636;
 
-  /* Secundária — Laranja Cesta */
-  --color-accent: #ea580c;
-  --color-accent-hover: #c2410c;
-  --color-accent-soft: #ffedd5;
+  /* Destaque — Tomate */
+  --color-accent: #e2553a;
+  --color-accent-hover: #c64128;
+  --color-accent-soft: #fde7e1;
 
-  /* Superfícies e neutros */
-  --color-app: #f8fafc;
+  /* Apoio — Mostarda */
+  --color-mustard: #f2b33d;
+  --color-mustard-soft: #fdf1d6;
+
+  /* Superfícies e neutros (quentes) */
+  --color-app: #f7f3ec;
   --color-surface: #ffffff;
-  --color-line: #e2e8f0;
-  --color-ink: #0f172a;
-  --color-ink-soft: #475569;
+  --color-line: #e8e1d5;
+  --color-ink: #1c2a23;
+  --color-ink-soft: #5d6a63;
 
   /* Semânticas de status */
-  --color-ok: #16a34a;
-  --color-ok-soft: #dcfce7;
-  --color-warn: #d97706;
-  --color-warn-soft: #fef3c7;
-  --color-warn-line: #f59e0b;
-  --color-danger: #dc2626;
-  --color-danger-soft: #fee2e2;
-  --color-danger-line: #ef4444;
-  --color-sale: #2563eb;
-  --color-sale-soft: #dbeafe;
+  --color-ok: #2b8a57;
+  --color-ok-soft: #e1f3e8;
+  --color-warn: #b87d0a;
+  --color-warn-soft: #fcf0d2;
+  --color-warn-line: #e9b949;
+  --color-danger: #cf4430;
+  --color-danger-soft: #fbe4de;
+  --color-danger-line: #e97a66;
+  --color-sale: #2f6fd1;
+  --color-sale-soft: #e1ebfb;
+
+  --shadow-card: 0 1px 2px rgb(28 42 35 / 0.04), 0 4px 16px -6px rgb(28 42 35 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(28 42 35 / 0.06), 0 14px 32px -12px rgb(28 42 35 / 0.22);
 }
 
 @layer base {
@@ -48,40 +57,82 @@
   }
   body {
     @apply bg-app font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
   h1,
   h2,
   h3,
   h4 {
     @apply font-display text-ink;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
+  }
+  ::selection {
+    background: var(--color-mustard);
+    color: var(--color-ink);
   }
 }
 
 @layer components {
   .input {
-    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-slate-400
-      focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400;
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/50
+      transition-shadow focus:border-brand focus:ring-4 focus:ring-brand/12 focus:outline-none
+      disabled:bg-app disabled:text-ink-soft/60;
   }
   .label {
-    @apply mb-1 block text-xs font-semibold tracking-wide text-ink-soft uppercase;
+    @apply mb-1.5 block text-[11px] font-bold tracking-[0.08em] text-ink-soft uppercase;
   }
   .table-base {
     @apply w-full text-left text-sm;
   }
   .table-base thead th {
-    @apply border-b border-line bg-slate-50 px-4 py-3 text-xs font-semibold tracking-wide text-ink-soft uppercase;
+    @apply border-b border-line bg-app/70 px-4 py-3 text-[11px] font-bold tracking-[0.08em] text-ink-soft uppercase;
   }
   .table-base tbody td {
-    @apply border-b border-line px-4 py-3 align-middle;
+    @apply border-b border-line/70 px-4 py-3.5 align-middle;
   }
   .table-base tbody tr:last-child td {
     @apply border-b-0;
   }
+  .table-base tbody tr {
+    @apply transition-colors;
+  }
   .table-base tbody tr:hover {
-    @apply bg-slate-50/70;
+    @apply bg-mustard-soft/40;
+  }
+
+  /* Textura sutil de "papel de feira" para áreas de destaque */
+  .bg-feira {
+    background-color: var(--color-forest);
+    background-image:
+      radial-gradient(circle at 18% 22%, rgb(242 179 61 / 0.18) 0 2px, transparent 3px),
+      radial-gradient(circle at 72% 64%, rgb(226 85 58 / 0.16) 0 2px, transparent 3px),
+      radial-gradient(circle at 40% 85%, rgb(255 255 255 / 0.06) 0 1.5px, transparent 2.5px);
+    background-size: 46px 46px, 62px 62px, 38px 38px;
+  }
+
+  .fade-up {
+    animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
   }
 }
 

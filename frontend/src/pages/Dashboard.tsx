@@ -4,7 +4,6 @@ import {
   ArrowDownToLine,
   ArrowUpFromLine,
   CalendarX2,
-  LayoutDashboard,
   Minus,
   Package,
   Plus,
@@ -12,7 +11,7 @@ import {
   ShoppingCart,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Alert, Badge, Button, Card, EmptyState, MotivoBadge, Mono, PageHeader, Spinner } from '../components/ui';
+import { Alert, Badge, Card, EmptyState, MotivoBadge, Mono, Spinner } from '../components/ui';
 import { useAuth } from '../contexts/AuthContext';
 import { useFetch } from '../hooks/useFetch';
 import { api } from '../lib/api';
@@ -59,17 +58,19 @@ interface Dash {
 
 function Kpi({ label, value, hint, icon, tone }: { label: string; value: ReactNode; hint?: string; icon: ReactNode; tone: string }) {
   return (
-    <Card className="p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-xs font-semibold tracking-wide text-ink-soft uppercase">{label}</p>
-          <p className="mt-2 font-display text-3xl font-extrabold tracking-tight">{value}</p>
-          {hint && <p className="mt-1 text-xs text-ink-soft">{hint}</p>}
-        </div>
-        <div className={`grid h-10 w-10 place-items-center rounded-xl ${tone}`}>{icon}</div>
-      </div>
+    <Card className="group relative overflow-hidden p-5 transition-shadow hover:shadow-lift">
+      <div className={`absolute -top-8 -right-8 h-24 w-24 rounded-full opacity-60 transition-transform group-hover:scale-110 ${tone}`} />
+      <div className={`relative grid h-10 w-10 place-items-center rounded-xl ${tone}`}>{icon}</div>
+      <p className="relative mt-4 text-[11px] font-bold tracking-[0.12em] text-ink-soft uppercase">{label}</p>
+      <p className="relative mt-1 font-display text-[34px] leading-none font-semibold tracking-tight">{value}</p>
+      {hint && <p className="relative mt-2 text-xs text-ink-soft">{hint}</p>}
     </Card>
   );
+}
+
+function saudacao() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
 }
 
 export default function Dashboard() {
@@ -86,42 +87,58 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        icon={<LayoutDashboard />}
-        title={`Olá, ${user?.nome.split(' ')[0]}!`}
-        subtitle={new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}
-        actions={
-          <>
-            <Button variant="ghost" icon={<RefreshCw className="h-4 w-4" />} onClick={reload}>Atualizar</Button>
-          </>
-        }
-      />
-
-      {/* RNF03 — atalhos de 1 clique para os fluxos principais */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Link
-          to="/entradas/nova"
-          className="group flex items-center gap-4 rounded-2xl bg-brand p-5 text-white shadow-sm transition-colors hover:bg-brand-hover"
-        >
-          <div className="grid h-12 w-12 place-items-center rounded-xl bg-white/15"><Plus className="h-7 w-7" /></div>
+      {/* Cartaz de boas-vindas + RNF03: atalhos de 1 clique para os fluxos principais */}
+      <section className="bg-feira fade-up relative overflow-hidden rounded-3xl p-6 text-app shadow-lift sm:p-8">
+        <div className="absolute -top-20 -right-10 h-64 w-64 rounded-full bg-mustard/15" />
+        <div className="absolute -right-20 -bottom-24 h-56 w-56 rounded-full bg-accent/20" />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-display text-xl font-extrabold">Nova Entrada</p>
-            <p className="text-sm text-green-100">Receber mercadorias de fornecedor</p>
+            <p className="text-[11px] font-bold tracking-[0.2em] text-mustard uppercase">
+              {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}
+            </p>
+            <h1 className="mt-2 font-display text-4xl font-semibold text-app sm:text-[44px]">
+              {saudacao()}, <em className="font-medium text-mustard">{user?.nome.split(' ')[0]}</em>.
+            </h1>
+            <p className="mt-2 max-w-md text-sm text-app/70">
+              {kpis.itens_criticos
+                ? `${kpis.itens_criticos} produto(s) pedem reposição hoje. Bora deixar a banca cheia?`
+                : 'Estoque em dia. Nenhum produto abaixo do mínimo.'}
+            </p>
           </div>
-          <ArrowDownToLine className="ml-auto h-6 w-6 opacity-60 transition-transform group-hover:translate-y-0.5" />
-        </Link>
-        <Link
-          to="/saidas/nova"
-          className="group flex items-center gap-4 rounded-2xl bg-accent p-5 text-white shadow-sm transition-colors hover:bg-accent-hover"
-        >
-          <div className="grid h-12 w-12 place-items-center rounded-xl bg-white/15"><Minus className="h-7 w-7" /></div>
-          <div>
-            <p className="font-display text-xl font-extrabold">Nova Saída</p>
-            <p className="text-sm text-orange-100">Venda, avaria ou vencimento</p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/entradas/nova"
+              className="group inline-flex items-center gap-3 rounded-2xl bg-app py-3 pr-5 pl-3 font-bold text-forest shadow-lift transition-transform hover:-translate-y-0.5"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white"><Plus className="h-5 w-5" /></span>
+              <span className="text-left leading-tight">
+                Nova Entrada
+                <span className="block text-xs font-medium text-ink-soft">receber mercadoria</span>
+              </span>
+              <ArrowDownToLine className="h-4 w-4 opacity-40 transition-transform group-hover:translate-y-0.5" />
+            </Link>
+            <Link
+              to="/saidas/nova"
+              className="group inline-flex items-center gap-3 rounded-2xl bg-accent py-3 pr-5 pl-3 font-bold text-white shadow-lift transition-transform hover:-translate-y-0.5"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/20"><Minus className="h-5 w-5" /></span>
+              <span className="text-left leading-tight">
+                Nova Saída
+                <span className="block text-xs font-medium text-white/75">venda, avaria, vencimento</span>
+              </span>
+              <ArrowUpFromLine className="h-4 w-4 opacity-60 transition-transform group-hover:-translate-y-0.5" />
+            </Link>
+            <button
+              onClick={reload}
+              title="Atualizar painel"
+              aria-label="Atualizar painel"
+              className="grid h-16 w-12 place-items-center rounded-2xl bg-white/8 text-app/70 ring-1 ring-white/10 transition-colors hover:text-app"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            </button>
           </div>
-          <ArrowUpFromLine className="ml-auto h-6 w-6 opacity-60 transition-transform group-hover:-translate-y-0.5" />
-        </Link>
-      </div>
+        </div>
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Produtos ativos" value={<Mono>{kpis.produtos_ativos}</Mono>} hint={`${kpis.movimentacoes_hoje} movimentação(ões) hoje`} icon={<Package className="h-5 w-5" />} tone="bg-brand-soft text-brand" />
@@ -239,7 +256,7 @@ export default function Dashboard() {
               const [, mes, dia] = s.dia.split('-');
               return (
                 <div key={s.dia} className="group flex flex-1 flex-col items-center gap-1" title={`${dia}/${mes}:${s.entradas} entrada(s), ${s.vendas} venda(s), ${s.perdas} perda(s)`}>
-                  <div className="flex w-full flex-1 flex-col justify-end overflow-hidden rounded-md bg-slate-50">
+                  <div className="flex w-full flex-1 flex-col justify-end overflow-hidden rounded-md bg-app">
                     <div className="flex flex-col-reverse" style={{ height: `${(tot / maxSerie) * 100}%` }}>
                       {s.entradas > 0 && <div className="bg-ok" style={{ flex: s.entradas }} />}
                       {s.vendas > 0 && <div className="bg-sale" style={{ flex: s.vendas }} />}

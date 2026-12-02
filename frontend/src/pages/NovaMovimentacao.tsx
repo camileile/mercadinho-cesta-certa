@@ -163,7 +163,7 @@ export default function NovaMovimentacao({ tipo }: { tipo: Tipo }) {
                         aria-checked={ativo}
                         key={m.v}
                         onClick={() => setMotivo(m.v)}
-                        className={`rounded-xl border-2 px-4 py-3 text-left transition-colors ${ativo ? cor : 'border-line hover:bg-slate-50'}`}
+                        className={`rounded-xl border-2 px-4 py-3 text-left transition-colors ${ativo ? cor : 'border-line hover:bg-app'}`}
                       >
                         <span className="block font-display text-sm font-bold">{m.l}</span>
                         <span className="text-xs opacity-80">{m.d}</span>

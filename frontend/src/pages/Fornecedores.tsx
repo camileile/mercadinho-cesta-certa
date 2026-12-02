@@ -88,7 +88,7 @@ export default function Fornecedores() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4">
           <div className="relative w-full max-w-sm">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-soft/50" />
             <input className="input pl-9" placeholder="Razão social, fantasia ou CNPJ…" value={busca} onChange={(e) => setBusca(e.target.value)} />
           </div>
           <StatusFilter value={status} onChange={setStatus} />
