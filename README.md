@@ -6,6 +6,21 @@
 
 ---
 
+![Acesso ao Cesta Certa com atalhos visuais para os recursos da loja.](docs/interface.jpg)
+
+## Uma saída com o mesmo produto em duas linhas
+
+[Abrir a loja](https://mercadinho-cesta-certa.vercel.app) · [Consultar a saúde da API](https://mercadinho-cesta-certa-api.vercel.app/api/health)
+
+O caixa registra duas linhas de três unidades de um produto com cinco em estoque. O sistema precisa conferir o conjunto antes de registrar a venda.
+
+| Saldo inicial | Linhas | Total solicitado | Resultado |
+| --- | --- | --- | --- |
+| 5 | 3 + 2 | 5 | Saída permitida, saldo zero |
+| 5 | 3 + 3 | 6 | Saída rejeitada, saldo cinco |
+
+A [tela de movimentação](frontend/src/pages/NovaMovimentacao.tsx) reúne os itens. O [serviço](backend/src/services/movimentacao.service.ts) soma as quantidades por produto e protege a atualização com uma transação. A distinção entre venda, avaria e vencimento continua disponível para os relatórios.
+
 ## Sumário
 
 1. [Stack](#stack)
